@@ -23,7 +23,7 @@ body {
     font-family: var(--font-secondary);
     color: var(--text-color);
     background-color: var(--secondary-color);
-    line-height: 1.6;
+    line-height: 1.7; /* Increased for better readability */
 }
 
 h1, h2, h3 {
@@ -36,9 +36,12 @@ h1 { font-size: 3rem; }
 h2 { font-size: 2.5rem; }
 h3 { font-size: 1.8rem; }
 
-p { margin-bottom: 1rem; }
+p { 
+    margin-bottom: 1rem; 
+    max-width: 800px; /* Constrains paragraph width for readability */
+}
 a { color: var(--primary-color); text-decoration: none; }
-img { max-width: 100%; height: auto; }
+img { max-width: 100%; height: auto; display: block; }
 
 .container {
     max-width: 1100px;
@@ -106,6 +109,7 @@ img { max-width: 100%; height: auto; }
     align-items: center;
     text-align: center;
     color: #fff;
+    padding: 0 1rem;
 }
 
 .hero-content h1 {
@@ -143,6 +147,11 @@ section {
 .intro-section, .services-highlight, .testimonials {
     text-align: center;
     background: #fff;
+}
+/* ALIGNMENT FIX: Ensure paragraphs in centered sections are also centered */
+.intro-section p, .services-highlight p {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .testimonials {
@@ -187,6 +196,8 @@ cite {
 .card img {
     border-radius: 5px;
     margin-bottom: 1rem;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .link-button {
@@ -211,6 +222,7 @@ cite {
 
 .about-image {
     flex: 1;
+    max-width: 350px;
 }
 
 .about-image img {
@@ -219,6 +231,14 @@ cite {
 
 .about-text {
     flex: 2;
+}
+.our-philosophy {
+    text-align: center;
+    margin-top: 4rem;
+}
+.our-philosophy p {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* --- Services Page --- */
@@ -239,6 +259,10 @@ cite {
     height: 200px;
     object-fit: cover;
     border-radius: 5px;
+    flex-shrink: 0;
+}
+.service-description p {
+    max-width: 100%; /* Override general p rule for this specific context */
 }
 
 /* --- Blog Page --- */
@@ -254,12 +278,23 @@ cite {
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 .blog-post:hover {
     transform: scale(1.03);
 }
 .blog-content {
     padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.blog-content h3 {
+    min-height: 56px; /* Ensures titles align by taking up same space */
+}
+.blog-content .link-button {
+    margin-top: auto; /* Pushes button to the bottom */
 }
 
 /* --- Contact Page --- */
@@ -274,6 +309,9 @@ cite {
 
 .contact-details {
     flex: 1;
+}
+.contact-details p {
+    margin-bottom: 1.5rem;
 }
 
 .form-group {
@@ -299,6 +337,7 @@ cite {
     margin-top: 2rem;
     border-radius: 10px;
     overflow: hidden;
+    border: 1px solid #ddd;
 }
 
 /* --- Footer --- */
@@ -325,7 +364,7 @@ footer {
 /* --- Responsive Design --- */
 @media (max-width: 768px) {
     h1 { font-size: 2.5rem; }
-    .hero-content h1 { font-size: 3rem; }
+    .hero-content h1 { font-size: 2.8rem; }
 
     .nav-menu {
         position: fixed;
@@ -366,5 +405,8 @@ footer {
     }
     .service-item:nth-child(even) {
         flex-direction: column;
+    }
+    .about-image {
+        margin: 0 auto;
     }
 }
